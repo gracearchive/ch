@@ -55199,7 +55199,7 @@ function createShow(root, { site, projects, onBack, onOpenProject }) {
     requestAnimationFrame(() => { if(ticket!==token)return;root.classList.add('on'); root.classList.add('lit'); });
     const ticket=token;
     setTimeout(()=>{if(ticket===token && !v.currentTime && !v.ended && v.paused)v.play().catch(()=>{if(ticket===token)root.classList.add('paused')})},reduce?0:500);
-    document.title=p.title+' · Grace 中文作品集';
+    document.title=p.title+' · Grace Portfolio';
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
   }
 
@@ -55325,11 +55325,11 @@ function showFolder(fromDesk) {
   cancelAnimationFrame(folderRAF); folderLoop(); room.pause(true);
   setTimeout(() => { if(!folder.classList.contains('on'))return;desk.hidden = true; if (!work.classList.contains('on')) { work.hidden = true; work.innerHTML = ''; } }, 700);
   if (location.hash.replace('#', '') !== 'work') safeHistory(fromDesk ? 'pushState' : 'replaceState', null, '', '#work');
-  document.title = 'Grace · 中文作品集';
+  document.title = 'Grace · Portfolio';
 }
 function cancelOpen(){openingID++;busy=false;seals.forEach(s=>s.classList.remove('opening'));wipe.className=''}
 function showDesk() {
-  cancelOpen();document.title='Grace · 中文作品集';
+  cancelOpen();document.title='Grace · Portfolio';
   desk.hidden = false; desk.classList.remove('entering'); room.pause(false); room.reset(); veil.classList.add('lift');
   folder.classList.remove('on'); setTimeout(() => { if(folder.classList.contains('on'))return;folder.hidden = true; cancelAnimationFrame(folderRAF); }, 700);
   safeHistory('replaceState', null, '', location.pathname);
