@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Grace · 中文作品集</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="show.css">
+<link rel="stylesheet" href="finish.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<!-- 1 · 书房 -->
+<dialog id="overview" aria-label="快速预览">
+  <header>快速预览 <button id="dismiss" aria-label="关闭预览">×</button></header>
+  <video id="trailer" playsinline preload="none" aria-label="三十秒看十个网站"></video>
+  <footer><button id="playFilm">暂停</button><progress value="0" max="30" aria-label="播放进度"></progress><button id="audioFilm">静音</button></footer>
+</dialog>
+<section id="desk">
+
+  <div id="times" aria-label="选择桌面光线"><button>清晨</button><button>白天</button><button>黄昏</button><button>夜晚</button><button>自动</button></div>
+  <button id="lightSwitch" aria-label="切换昼夜" title="切换昼夜">☼ / ☾</button>
+  <canvas id="room" aria-label="三维书房，点击电脑上的文件夹浏览作品。"></canvas>
+  <div class="veil" id="veil">
+    <p class="veil-time" id="veilTime"></p>
+    <h1 class="veil-name"><span>G</span><span>r</span><span>a</span><span>c</span><span>e</span><span>.</span></h1>
+    
+  </div>
+  <span class="signature">Grace.</span>
+  <button id="open" disabled aria-label="打开 Untitled"><i></i>打开 Untitled</button>
+  <button id="skipIntro">跳过</button>
+</section>
+
+<!-- 2 · 文件夹里：未打开的作品 -->
+<section id="folder" hidden>
+  <header class="bar">
+    <button id="toDesk" class="logo">Grace.</button>
+    <span class="bar-mid" id="folderName"></span>
+    <div class="bar-end"><span id="folderCount"></span><button id="quick" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 快速预览 <i>30 秒</i></button></div>
+  </header>
+  <div id="shelf" aria-label="左右滑动选择作品"></div>
+  <button id="left" class="browse" aria-label="上一个作品">‹</button><button id="right" class="browse" aria-label="下一个作品">›</button>
+  <div aria-live="polite" class="caption" id="caption"></div>
+  <footer class="foot"><span id="hint"></span><nav id="dots" aria-label="选择作品"></nav><span>← → &nbsp; 滑动</span></footer>
+</section>
+
+<!-- 3 · 打开之后：作品 -->
+<main id="work" hidden></main>
+
+<div id="wipe" aria-hidden="true"></div>
+<script defer src="grace.js"></script>
+<script defer src="light.js"></script>
+</body>
+</html>
