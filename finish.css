@@ -183,3 +183,5 @@
 #quick,#times button,#overview button{white-space:nowrap}
 #overview button:not(#dismiss){font-size:14px}
 @media(max-width:480px){#quick{gap:5px;padding:8px 11px}#times button{font-size:13px;padding:8px}#folder .bar-mid{display:none}#overview footer{gap:8px;padding:0 9px}}
+
+#desk.basic #times,#desk.basic #lightSwitch{display:none}#desk.basic #open{background:#fff}#desk .veil{transition-duration:1.6s}
